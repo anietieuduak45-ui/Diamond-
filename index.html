@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Slots - Premium Slot Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="game-title">💎 Diamond Slots</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn-header" id="soundToggle" title="Toggle Sound">🔊</button>
+            <button class="btn-header" id="settingsBtn" title="Settings">⚙️</button>
+            <button class="btn-header" id="aboutBtn" title="About">ℹ️</button>
+            <button class="btn-header" id="signInBtn" title="Sign In">👤</button>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="main-container">
+        <!-- Player Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">Coins 💲</span>
+                <span class="stat-value" id="coinsDisplay">1000</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Diamonds 💎</span>
+                <span class="stat-value" id="diamondsDisplay">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Energy ⚡</span>
+                <span class="stat-value" id="energyDisplay">100</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Tickets 🎟️</span>
+                <span class="stat-value" id="ticketsDisplay">50</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Rank 🏆</span>
+                <span class="stat-value" id="rankDisplay">Beginner</span>
+            </div>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="game-section">
+            <div class="slot-container">
+                <div class="slot-row">
+                    <div class="slot-machine" id="slot1">
+                        <div class="reel" id="reel1">
+                            <div class="symbol">💎</div>
+                            <div class="symbol">⚡</div>
+                            <div class="symbol">💡</div>
+                            <div class="symbol">💰</div>
+                            <div class="symbol">🏆</div>
+                        </div>
+                        <div class="slot-indicator"></div>
+                    </div>
+                    <div class="slot-machine" id="slot2">
+                        <div class="reel" id="reel2">
+                            <div class="symbol">💎</div>
+                            <div class="symbol">⚡</div>
+                            <div class="symbol">💡</div>
+                            <div class="symbol">💰</div>
+                            <div class="symbol">🏆</div>
+                        </div>
+                        <div class="slot-indicator"></div>
+                    </div>
+                    <div class="slot-machine" id="slot3">
+                        <div class="reel" id="reel3">
+                            <div class="symbol">💎</div>
+                            <div class="symbol">⚡</div>
+                            <div class="symbol">💡</div>
+                            <div class="symbol">💰</div>
+                            <div class="symbol">🏆</div>
+                        </div>
+                        <div class="slot-indicator"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Section -->
+            <div class="control-section">
+                <button class="btn-primary" id="spinBtn">SPIN 🎡</button>
+                <div class="info-box" id="resultDisplay">
+                    <p id="resultText">Ready to spin!</p>
+                </div>
+                <div class="bet-controls">
+                    <label for="betAmount">Bet Amount:</label>
+                    <div class="bet-input-group">
+                        <button id="decreaseBet" class="bet-btn">-</button>
+                        <input type="number" id="betAmount" value="10" min="1" max="100">
+                        <button id="increaseBet" class="bet-btn">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Win Animation -->
+            <div class="win-animation" id="winAnimation">
+                <div class="confetti"></div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div class="leaderboard-section">
+            <h3>🏆 Top Players</h3>
+            <div class="leaderboard" id="leaderboard">
+                <div class="leaderboard-item">Loading...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- Sign In Modal -->
+    <div class="modal" id="signInModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Sign In / Create Account</h2>
+            <div class="auth-form">
+                <input type="text" id="username" placeholder="Username" class="input-field">
+                <input type="email" id="email" placeholder="Email" class="input-field">
+                <input type="password" id="password" placeholder="Password" class="input-field">
+                <div class="auth-buttons">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-secondary" id="signupBtn">Sign Up</button>
+                </div>
+                <div id="authMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Settings</h2>
+            <div class="settings-form">
+                <div class="setting-item">
+                    <label>Sound Volume</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="70" class="slider">
+                    <span id="volumeValue">70%</span>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="soundCheckbox" checked> Enable Sound
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="vibrationCheckbox" checked> Enable Vibration
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="backgroundMusicCheckbox" checked> Background Music
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>About Diamond Slots</h2>
+            <div class="about-content">
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Developer:</strong> Diamond Games Studio</p>
+                <h4>How to Play:</h4>
+                <ul>
+                    <li>💎 Match 3 Diamonds = Jackpot!</li>
+                    <li>⚡ Energy Multiplier (1x, 2x, 5x jackpot)</li>
+                    <li>💡 Lowers Energy ⚡</li>
+                    <li>💰 Virtual Currency</li>
+                    <li>🏆 Increases Rank</li>
+                    <li>🎟️ 50 Tickets per purchase</li>
+                </ul>
+                <p><strong>Fair Play:</strong> All spins are randomly generated.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Purchase Tickets</h2>
+            <div class="purchase-options">
+                <div class="purchase-item">
+                    <h4>50 Tickets 🎟️</h4>
+                    <p class="price">$0.99</p>
+                    <button class="btn-secondary purchase-btn" data-package="50">Buy</button>
+                </div>
+                <div class="purchase-item">
+                    <h4>150 Tickets 🎟️ <span class="badge">Best Value</span></h4>
+                    <p class="price">$2.49</p>
+                    <button class="btn-secondary purchase-btn" data-package="150">Buy</button>
+                </div>
+                <div class="purchase-item">
+                    <h4>500 Tickets 🎟️ <span class="badge">Mega Deal</span></h4>
+                    <p class="price">$6.99</p>
+                    <button class="btn-secondary purchase-btn" data-package="500">Buy</button>
+                </div>
+                <div class="purchase-item">
+                    <h4>Starter Coins 💰</h4>
+                    <p class="price">$1.99</p>
+                    <button class="btn-secondary purchase-btn" data-package="coins">Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js"></script>
+    <script src="audio-manager.js"></script>
+    <script src="cloud-storage.js"></script>
+    <script src="game-logic.js"></script>
+    <script src="ui-controller.js"></script>
+</body>
+</html>
